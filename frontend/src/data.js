@@ -89,7 +89,7 @@ export const EXPERIENCE = [
     location: "Davis, California",
     current: false,
     highlights: [
-      "Taught manual milling, lathe, drill press and CNC machining for 3 quarters: setup, tooling, parameters, safety.",
+      "Taught manual milling, lathe, drill press and CNC machining for 150+ students: setup, tooling, parameters, safety.",
       "Taught CAD/CAM in Fusion 360, troubleshot toolpaths, and reviewed student designs for GD&T and DFM, suggesting changes for easier manufacturing.",
       "Led machining demonstrations for multi-component gyroscope assemblies.",
       "Guided students through part inspection: dimensional checks, inspection sheets, and pass/fail calls.",
