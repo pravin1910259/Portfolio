@@ -636,7 +636,7 @@ export const EDUCATION = [
     id: "education-card-ucdavis",
     degree: "M.S. Mechanical & Aerospace Engineering",
     institution: "University of California, Davis",
-    period: "SEP 2024 - DEC 2026 (EXPECTED)",
+    period: "SEP 2024 - PRESENT",
     gpa: "3.7 / 4.0",
     coursework: ["Advanced Manufacturing", "Advanced Mechanical Design", "Mechanical Performance of Materials", "Modern Manufacturing Techniques"],
   },
