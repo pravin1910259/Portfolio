@@ -4,11 +4,11 @@ export const PROFILE = {
   affiliation: "MS Candidate - Mechanical & Aerospace Engineering, UC Davis",
   email: "prsalla19@gmail.com",
   phone: "+1 (925) 209-8261",
-  location: "Davis, California",
+  location: "San Francisco, California",
   relocation: "Open to relocation nationwide",
   linkedin: "https://linkedin.com/in/pravin-salla-312609264",
   resumeUrl: "/Pravin_Salla_Resume.pdf",
-  availability: "OPEN TO FULL-TIME ROLES - DEC 2026",
+  availability: "OPEN TO FULL-TIME ROLES - MAR 2027",
   intro:
     "I design, simulate, and build mechanical systems end-to-end - from FEA-validated CAD models to instrumented test rigs on the shop floor. Currently researching heavy equipment safety systems for the California Department of Transportation at AHMCT, UC Davis.",
   metrics: [
@@ -26,8 +26,8 @@ export const ABOUT = {
     "I work comfortably across CAD tools like SolidWorks, Fusion 360, CATIA, and Onshape, alongside ANSYS (Mechanical, Fluent, and Additive) and MATLAB (Simulink, Simscape) - and I like bringing a structured, data-driven approach to problems that mix mechanical design with manufacturability and real-world use.",
   ],
   facts: [
-    { label: "LOCATION", value: "Davis, CA - open to relocation" },
-    { label: "EDUCATION", value: "M.S. Mechanical & Aerospace Engineering, UC Davis (Present)" },
+    { label: "LOCATION", value: "San Francisco, CA - open to relocation" },
+    { label: "EDUCATION", value: "M.S. Mechanical & Aerospace Engineering, UC Davis (Expected Mar 2027)" },
     { label: "FOCUS", value: "Design → Instrument → Test → Data-backed conclusions" },
     { label: "CORE TOOLS", value: "SolidWorks · Fusion 360 · CATIA · Onshape · ANSYS · MATLAB" },
   ],
@@ -82,7 +82,7 @@ export const EXPERIENCE = [
   {
     id: "experience-card-ta",
     slug: "gta-eme50-manufacturing",
-    title: "Graduate Teaching Assistant - EME 50: Manufacturing Processes",
+    title: "Machine Shop Instructor",
     organization: "University of California, Davis",
     period: "AUG 2025 - MAR 2026",
     location: "Davis, California",
@@ -590,47 +590,43 @@ export const PROJECTS = [
 
 export const SKILL_GROUPS = [
   {
-    name: "CAD & Simulation",
-    items: ["SolidWorks", "AutoCAD", "Fusion 360", "ANSYS", "CATIA", "PTC Creo", "Siemens NX", "Abaqus"],
-  },
-  {
     name: "Engineering Methods",
-    items: ["FEA", "FMEA", "GD&T", "Root Cause Analysis", "Tolerance Analysis", "DFM", "CFD", "Failure Analysis", "Design Validation", "Technical Documentation"],
+    items: ["FEA", "FMEA", "GD&T", "Root Cause Analysis", "Tolerance Analysis", "DFM", "DFMA", "DFMEA", "CFD", "Failure Analysis", "Bills of Materials (BOMs)", "DOE", "Product Life Cycle Assessment"],
   },
   {
-    name: "Programming",
-    items: ["MATLAB", "Simulink", "Python", "Arduino IDE"],
+    name: "CAD & FEA",
+    items: ["SolidWorks", "AutoCAD", "Fusion 360", "ANSYS", "CATIA", "Abaqus"],
   },
   {
-    name: "Testing & Controls",
-    items: ["LabVIEW", "DAQ", "Sensor Integration", "Signal Processing", "NI SignalExpress", "Frequency-Domain Analysis"],
+    name: "Testing",
+    items: ["LabVIEW", "DAQ", "Sensor Integration", "Signal Processing", "NI Signal Express", "Frequency-Domain Analysis", "Arduino", "FFT"],
   },
   {
     name: "Manufacturing & Hardware",
-    items: ["CNC Machining (DMG/Haas)", "3D Printing (FDM)", "Laser Cutting", "Milling", "Lathe", "Grinding", "Welding", "Injection Moulding", "Soldering", "Pneumatics", "Hydraulics"],
+    items: ["CNC Machining", "3D Printing (FDM, SLA, SLS)", "Laser Cutting", "Milling", "Lathe", "Welding", "Injection Molding", "Compression Molding", "Soldering", "CMM"],
   },
   {
-    name: "Software & Data",
-    items: ["Excel", "PowerPoint", "Word", "Power BI (Basic)"],
+    name: "Programming / Data",
+    items: ["MATLAB", "Simulink", "Python", "Arduino IDE", "MS Excel"],
   },
 ];
 
 export const EDUCATION = [
   {
     id: "education-card-ucdavis",
-    degree: "M.S. Mechanical & Aerospace Engineering",
+    degree: "Master of Science in Mechanical & Aerospace Engineering",
     institution: "University of California, Davis",
-    period: "SEP 2024 - PRESENT",
-    gpa: "3.7 / 4.0",
-    coursework: ["Advanced Manufacturing", "Advanced Mechanical Design", "Mechanical Performance of Materials", "Modern Manufacturing Techniques"],
+    period: "EXPECTED MAR 2027",
+    gpa: "3.71 / 4.0",
+    coursework: ["Advanced Manufacturing", "Advanced Mechanical Design", "Mechanical Performance of Materials", "Modern Manufacturing Technologies"],
   },
   {
     id: "education-card-somaiya",
-    degree: "B.Tech Mechanical Engineering - Honors in Design",
-    institution: "Somaiya Vidyavihar University",
-    period: "SEP 2020 - JUN 2024",
-    gpa: "3.5 / 4.0",
-    coursework: ["Mechanical System Design", "Process Equipment Design", "Failure Analysis", "Automation", "Elements of Machine Design", "Strength of Materials", "Manufacturing of Composites"],
+    degree: "Bachelor of Technology in Mechanical Engineering, Honors in Design",
+    institution: "Somaiya Vidyavihar University, Mumbai",
+    period: "GRADUATED JUN 2024",
+    gpa: "8.4 / 10",
+    coursework: ["Mechanical System Design", "Failure Analysis", "Elements of Machine Design", "Strength of Mechanical Components"],
   },
 ];
 
