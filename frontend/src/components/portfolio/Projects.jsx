@@ -98,24 +98,9 @@ function ProjectCard({ project, index, className }) {
 
 export default function Projects() {
   return (
-    <section id="projects" data-testid="projects-section" className="px-4 sm:px-8 lg:px-12 py-24 lg:py-32 bg-panel/40 border-y border-line/50">
+    <section data-testid="projects-section" className="px-4 sm:px-8 lg:px-12 py-24 lg:py-32 bg-panel/40 border-y border-line/50">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          index="04 //"
-          title="Projects"
-          testid="projects-heading"
-        />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-          {PROJECTS.filter((project) => project.series !== "dfma").map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              className={project.span === "wide" ? "lg:col-span-2" : undefined}
-            />
-          ))}
-        </div>
-        <div className="mt-20 lg:mt-28" data-testid="dfma-redesigns">
+        <div data-testid="dfma-redesigns">
           <Reveal>
             <div className="mb-10 lg:mb-14">
               <div className="flex items-center gap-4 mb-5">
@@ -133,6 +118,23 @@ export default function Projects() {
           </Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {PROJECTS.filter((project) => project.series === "dfma").map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                className={project.span === "wide" ? "lg:col-span-2" : undefined}
+              />
+            ))}
+          </div>
+        </div>
+        <div id="projects" className="mt-20 lg:mt-28">
+          <SectionHeading
+            index="04 //"
+            title="Projects"
+            testid="projects-heading"
+          />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            {PROJECTS.filter((project) => project.series !== "dfma").map((project, index) => (
               <ProjectCard
                 key={project.id}
                 project={project}
