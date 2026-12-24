@@ -586,6 +586,206 @@ export const PROJECTS = [
     tags: ["SolidWorks", "ANSYS Fluent", "k-ε Turbulence", "Aero Optimization"],
     links: [],
   },
+  {
+    id: "project-card-g502-dfma",
+    slug: "logitech-g502-dfma",
+    series: "dfma",
+    title: "Logitech G502 DFMA redesign",
+    category: "DFMA REDESIGN",
+    period: "",
+    metrics: ["17% fewer parts", "18% less assembly time", "DFA index 21.4"],
+    description:
+      "I redesigned the inside of the Logitech G502 Hero mouse for easier assembly. Three snap-fit changes removed 6 parts and cut assembly time by 18%.",
+    image: "/projects/g502-dfma/cover.png",
+    gallery: [],
+    tags: ["SolidWorks", "DFMA", "Boothroyd-Dewhurst", "Snap-fit"],
+    links: [],
+    writeup: [
+      {
+        heading: "Approach",
+        paragraphs: [
+          "The Logitech G502 is one of the most popular gaming mice ever made, with more than 21 million sold across all versions. At that volume, even a few cents per mouse matters. I looked for small changes that would make it faster to build without affecting how it looks, feels or tracks.",
+          "I built the part list from published teardowns, modeled the mouse in SolidWorks, and scored every assembly step with the Boothroyd-Dewhurst DFA method. The original has 36 parts, including 11 screws. Fasteners take 100 of the 223 seconds of assembly time.",
+        ],
+        figures: [
+          { src: "/projects/g502-dfma/hero.png", caption: "SolidWorks model of the G502 Hero." },
+          { src: "/projects/g502-dfma/underside.png", caption: "Underside of the original mouse, with the feet and weight cover." },
+          { src: "/projects/g502-dfma/exploded.png", caption: "Exploded views. Five screws and the wheel pin are gone in the redesign." },
+        ],
+      },
+      {
+        heading: "Clips for the main board",
+        paragraphs: [
+          "Three screws held the board to the bottom shell. I replaced them with three clips and three locating pins molded into the shell. Logitech already does this on its G600 mouse, where a Fictiv teardown found the board held by clips alone.",
+          "Each clip bends 0.7 mm during assembly, about 1.1% strain, against roughly 1.5% allowed for PC/ABS in the Bayer snap-fit guide.",
+        ],
+        figures: [
+          { src: "/projects/g502-dfma/shell.png", caption: "Bottom shell. The screw posts become clips and pins." },
+        ],
+      },
+      {
+        heading: "A wheel cradle that snaps into the board",
+        paragraphs: [
+          "Two screws held the cradle that carries the scroll wheel. I gave it two legs that snap through slots in the board.",
+        ],
+        figures: [
+          { src: "/projects/g502-dfma/cradle.png", caption: "Redesigned cradle with snap legs and open wheel seats." },
+        ],
+      },
+      {
+        heading: "A wheel with its own pivot pins",
+        paragraphs: [
+          "A loose pin held the wheel in place. I molded two short pins onto the wheel carrier, and they snap into open seats in the cradle.",
+        ],
+        figures: [
+          { src: "/projects/g502-dfma/wheel.png", caption: "Two screws and a loose pin are replaced by snaps." },
+        ],
+      },
+      {
+        heading: "What I chose not to change",
+        paragraphs: [
+          "The two sensor screws stay because sensor height affects tracking. The four case screws stay because they hold the mouse together when it is dropped and let it be opened for repair.",
+        ],
+        figures: [
+          { src: "/projects/g502-dfma/inside.png", caption: "Both designs with the top shell removed." },
+        ],
+      },
+      {
+        heading: "Results",
+        table: {
+          headers: ["Measure", "Original", "Redesign", "Change"],
+          rows: [
+            ["Parts", "36", "30", "-6"],
+            ["Screws", "11", "6", "-5"],
+            ["Fastening time", "100 s", "55 s", "-45%"],
+            ["Assembly time", "223 s", "182 s", "-18%"],
+            ["DFA index (higher is better)", "17.5", "21.4", "+3.9"],
+          ],
+        },
+      },
+      {
+        heading: "Where the savings came from",
+        table: {
+          headers: ["Change", "Parts removed", "Time saved"],
+          rows: [
+            ["Main board clips", "3", "22 s"],
+            ["Snap-in wheel cradle", "2", "14 s"],
+            ["Molded wheel pivots", "1", "5 s"],
+            ["Total", "6", "41 s"],
+          ],
+        },
+        paragraphs: [
+          "I estimate a saving of $0.17 per mouse built in China, or $0.78 in the US. That includes $40,000 of assumed extra mold work spread over 3 million units, which pays back after about 220,000 mice.",
+        ],
+      },
+      {
+        heading: "Takeaways",
+        paragraphs: [
+          "Clips are not free. Each one needs a mold feature, enough length to bend without cracking, and a reason to trust it. Finding the same solution in another Logitech mouse gave me that reason for the main board.",
+          "Inner dimensions are my estimates, the times come from DFA charts, and the redesign has not been built. The teardown never opens the top shell, so I counted it as one part. A drop test would be my next step, because a clip can release in a way a screw cannot.",
+          "Part list from iFixit.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "project-card-bl660-dfma",
+    slug: "ninja-bl660-dfma",
+    series: "dfma",
+    title: "Ninja blender DFMA redesign",
+    category: "DFMA REDESIGN",
+    period: "",
+    metrics: ["26% fewer parts", "29% less assembly time", "DFA index 8.0"],
+    description:
+      "I redesigned the base of the Ninja BL660 blender for easier assembly. Three simple changes removed 11 parts and cut assembly time by 29%.",
+    image: "/projects/bl660-dfma/cover.png",
+    gallery: [],
+    tags: ["SolidWorks", "DFMA", "Boothroyd-Dewhurst", "Snap-fit"],
+    links: [],
+    writeup: [
+      {
+        heading: "Approach",
+        paragraphs: [
+          "Most of the attention on a blender goes to the pitcher. The assembly work is in the base: a motor, a fan, a circuit board and five plastic shells, all held together with screws. I wanted to see how much of that work I could remove without changing how the blender works or looks.",
+          "I built the part list from published teardown guides, modeled the base in SolidWorks, and scored every assembly step with the Boothroyd-Dewhurst DFA method. The original has 43 parts, and 22 of them are screws. Fasteners take 207 of the 317 seconds of assembly time, so that is where I focused.",
+        ],
+        figures: [
+          { src: "/projects/bl660-dfma/hero.png", caption: "SolidWorks model of the Ninja BL660. The pitcher is shown for context." },
+          { src: "/projects/bl660-dfma/views.png", caption: "My SolidWorks model of the original base." },
+          { src: "/projects/bl660-dfma/exploded.png", caption: "Exploded views. The trim ring and ten screws are gone in the redesign." },
+        ],
+      },
+      {
+        heading: "One bottom panel instead of a panel and a ring",
+        paragraphs: [
+          "The original has a separate trim ring with a hole that the power cord must be threaded through. I made the ring the wall of the bottom panel and opened the hole into a notch, so the cord just drops in. Three hooks at the front replace three of the five screws.",
+        ],
+        figures: [
+          { src: "/projects/bl660-dfma/base.png", caption: "The ring becomes the wall of the panel, and hooks hold the front edge." },
+        ],
+      },
+      {
+        heading: "A button frame that snaps on",
+        paragraphs: [
+          "I replaced all five screws with three tabs and two snaps. Pressing a button pushes the frame toward the housing, so the snaps carry very little load. Each one bends 0.9 mm during assembly, about 0.7% strain, against roughly 1.5% allowed for PC/ABS in the Bayer snap-fit guide.",
+        ],
+        figures: [
+          { src: "/projects/bl660-dfma/frame.png", caption: "Button frame from below." },
+        ],
+      },
+      {
+        heading: "Hooks on one side of the circuit board",
+        paragraphs: [
+          "Two molded hooks hold the front edge. I kept the two screws near the motor because the motor vibrates and the buttons press on the board.",
+        ],
+        figures: [
+          { src: "/projects/bl660-dfma/inside.png", caption: "Both designs with the motor cover removed." },
+        ],
+      },
+      {
+        heading: "What I chose not to change",
+        paragraphs: [
+          "The six motor cover screws keep fingers away from the fan and mains wiring, and the clamp stops the cord from being pulled out. Removing them would have raised the DFA score, but not made a better product.",
+        ],
+      },
+      {
+        heading: "Results",
+        table: {
+          headers: ["Measure", "Original", "Redesign", "Change"],
+          rows: [
+            ["Parts", "43", "32", "-11"],
+            ["Screws", "22", "12", "-10"],
+            ["Fastening time", "207 s", "129 s", "-38%"],
+            ["Assembly time", "317 s", "225 s", "-29%"],
+            ["DFA index (higher is better)", "5.7", "8.0", "+2.3"],
+          ],
+        },
+      },
+      {
+        heading: "Where the savings came from",
+        table: {
+          headers: ["Change", "Parts removed", "Time saved"],
+          rows: [
+            ["One-piece bottom panel", "4", "40 s"],
+            ["Snap-on button frame", "5", "36 s"],
+            ["Circuit board hooks", "2", "16 s"],
+            ["Total", "11", "92 s"],
+          ],
+        },
+        paragraphs: [
+          "I estimate a saving of $0.33 per blender built in China, or $1.72 in the US. That includes $60,000 of assumed extra mold work spread over 1.5 million units, which pays back after about 161,000 blenders.",
+        ],
+      },
+      {
+        heading: "Takeaways",
+        paragraphs: [
+          "The biggest gain came from rethinking the bottom of the blender, not just swapping screws for snaps. One new panel removed a part, three screws and the awkward cord step at once.",
+          "The model is scaled from teardown photos, the times come from DFA charts, and the redesign has not been built. I would prototype the bottom panel first, because its hooks carry load when the suction feet stick to the counter.",
+          "Part list from iFixit.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const SKILL_GROUPS = [

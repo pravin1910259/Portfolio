@@ -138,7 +138,7 @@ export default function DetailPage({ type }) {
                                   {row.map((cell, ci) => (
                                     <td
                                       key={ci}
-                                      className={`px-4 py-3 ${ci === 0 ? "text-slate-100 font-medium" : "font-mono text-slate-400"} ${cell.startsWith("−") || cell.startsWith("-1") ? "text-cyanic" : ""} ${cell.startsWith("+") ? "text-red-600" : ""}`}
+                                      className={`px-4 py-3 ${ci === 0 ? "text-slate-100 font-medium" : "font-mono text-slate-400"} ${cell.startsWith("−") || cell.startsWith("-1") ? "text-cyanic" : ""} ${cell.startsWith("+") && cell.includes("%") ? "text-red-600" : ""}`}
                                     >
                                       {cell}
                                     </td>

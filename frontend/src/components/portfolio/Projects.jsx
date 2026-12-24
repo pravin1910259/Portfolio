@@ -106,7 +106,7 @@ export default function Projects() {
           testid="projects-heading"
         />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-          {PROJECTS.map((project, index) => (
+          {PROJECTS.filter((project) => project.series !== "dfma").map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -114,6 +114,33 @@ export default function Projects() {
               className={project.span === "wide" ? "lg:col-span-2" : undefined}
             />
           ))}
+        </div>
+        <div className="mt-20 lg:mt-28" data-testid="dfma-redesigns">
+          <Reveal>
+            <div className="mb-10 lg:mb-14">
+              <div className="flex items-center gap-4 mb-5">
+                <span className="font-mono text-xs tracking-[0.3em] text-cyanic">SERIES</span>
+                <span className="h-px flex-1 max-w-24 bg-line" />
+                <span className="font-mono text-xs tracking-[0.3em] text-slate-500 uppercase">DFMA</span>
+              </div>
+              <h3 className="font-syne text-3xl sm:text-4xl font-black uppercase tracking-tight text-slate-50">
+                DFMA Redesigns
+              </h3>
+              <p className="mt-5 max-w-3xl text-base text-slate-400 leading-relaxed">
+                This series takes everyday products and redesigns them to be easier to manufacture and assemble. I model how each product is built, then change the parts and fasteners so assembly takes fewer steps, while the product still looks and works the same for the person using it.
+              </p>
+            </div>
+          </Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            {PROJECTS.filter((project) => project.series === "dfma").map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                className={project.span === "wide" ? "lg:col-span-2" : undefined}
+              />
+            ))}
+          </div>
         </div>
         <Reveal delay={0.2}>
           <p className="mt-10 font-mono text-xs tracking-[0.25em] text-slate-500 text-center">
