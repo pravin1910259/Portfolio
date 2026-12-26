@@ -18,51 +18,51 @@ function ProjectCard({ project, index, className }) {
               loading="lazy"
               className="w-full h-full object-cover saturate-[0.85] contrast-105 group-hover:saturate-100 group-hover:scale-[1.04] transition-all duration-700"
             />
-            <div className="absolute top-4 left-4 font-mono text-[0.625rem] tracking-[0.25em] text-cyanic bg-obsidian/80 border border-cyanic/30 px-3 py-1.5">
+            <div className="absolute top-4 left-4 font-mono text-[0.625rem] tracking-[0.25em] text-[#0A0A0A] bg-obsidian/80 border border-cyanic/30 px-3 py-1.5">
               {project.category}
             </div>
             {project.period && (
-              <div className="absolute top-4 right-4 font-mono text-[0.625rem] tracking-widest text-slate-400 bg-obsidian/80 px-2.5 py-1.5">
+              <div className="absolute top-4 right-4 font-mono text-[0.625rem] tracking-widest text-[#0A0A0A] bg-obsidian/80 px-2.5 py-1.5">
                 {project.period}
               </div>
             )}
           </div>
         ) : (
           <div className="relative aspect-[16/9] blueprint-grid-fine bg-panel/80 flex flex-col items-center justify-center border-b border-line/60">
-            <span className="font-mono text-[0.625rem] tracking-[0.25em] text-cyanic bg-obsidian/80 border border-cyanic/30 px-3 py-1.5 absolute top-4 left-4">
+            <span className="font-mono text-[0.625rem] tracking-[0.25em] text-[#0A0A0A] bg-obsidian/80 border border-cyanic/30 px-3 py-1.5 absolute top-4 left-4">
               {project.category}
             </span>
             {project.period && (
-              <span className="font-mono text-[0.625rem] tracking-widest text-slate-400 bg-obsidian/80 px-2.5 py-1.5 absolute top-4 right-4">
+              <span className="font-mono text-[0.625rem] tracking-widest text-[#0A0A0A] bg-obsidian/80 px-2.5 py-1.5 absolute top-4 right-4">
                 {project.period}
               </span>
             )}
-            <span className="font-syne text-4xl text-cyanic/20 font-bold">Ø</span>
-            <span className="mt-3 px-6 text-center font-mono text-[0.625rem] tracking-[0.2em] text-slate-500">
+            <span className="font-syne text-4xl text-[#0A0A0A] font-bold">Ø</span>
+            <span className="mt-3 px-6 text-center font-mono text-[0.625rem] tracking-[0.2em] text-[#0A0A0A]">
               {project.schematic}
             </span>
-            <span className="mt-2 font-mono text-[0.5625rem] tracking-[0.2em] text-slate-600">
+            <span className="mt-2 font-mono text-[0.5625rem] tracking-[0.2em] text-[#0A0A0A]">
               IMAGE / CAD RENDER - TO BE ADDED
             </span>
           </div>
         )}
         <div className="p-6 lg:p-8 flex flex-col flex-1">
-          <h3 className="font-syne text-xl lg:text-2xl font-semibold text-slate-50 group-hover:text-cyanic transition-colors">
+          <h3 className="font-syne text-xl lg:text-2xl font-semibold text-[#0A0A0A] group-hover:text-[#0A0A0A] transition-colors">
             {project.title}
           </h3>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5">
             {project.metrics.map((m) => (
-              <span key={m} className="font-mono text-[0.6875rem] tracking-wider text-ember">
+              <span key={m} className="font-mono text-[0.6875rem] tracking-wider text-[#0A0A0A]">
                 {m}
               </span>
             ))}
           </div>
-          <p className="mt-4 text-sm text-slate-400 leading-relaxed flex-1">{project.description}</p>
+          <p className="mt-4 text-sm text-[#0A0A0A] leading-relaxed flex-1">{project.description}</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-[0.625rem] tracking-widest text-slate-500 border border-line px-2.5 py-1"
+                className="font-mono text-[0.625rem] tracking-widest text-[#0A0A0A] border border-line px-2.5 py-1"
               >
                 {tag.toUpperCase()}
               </span>
@@ -72,7 +72,7 @@ function ProjectCard({ project, index, className }) {
             <Link
               data-testid={`${project.id}-read-more`}
               to={`/projects/${project.slug}`}
-              className="flex items-center gap-2 font-mono text-[0.625rem] tracking-[0.2em] text-slate-200 border border-line px-3.5 py-2 hover:border-cyanic hover:text-cyanic transition-colors"
+              className="flex items-center gap-2 font-mono text-[0.625rem] tracking-[0.2em] text-[#0A0A0A] border border-line px-3.5 py-2 hover:border-cyanic hover:text-[#0A0A0A] transition-colors"
             >
               READ MORE
               <ArrowRight size={12} />
@@ -84,7 +84,7 @@ function ProjectCard({ project, index, className }) {
                 href={link.url}
                 target={link.url.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="font-mono text-[0.625rem] tracking-[0.2em] text-cyanic border border-cyanic/40 px-3.5 py-2 hover:bg-cyanic hover:text-obsidian transition-colors"
+                className="font-mono text-[0.625rem] tracking-[0.2em] text-[#0A0A0A] border border-cyanic/40 px-3.5 py-2 hover:bg-cyanic hover:text-obsidian transition-colors"
               >
                 {link.label} ↗
               </a>
@@ -104,14 +104,14 @@ export default function Projects() {
           <Reveal>
             <div className="mb-10 lg:mb-14">
               <div className="flex items-center gap-4 mb-5">
-                <span className="font-mono text-xs tracking-[0.3em] text-cyanic">SERIES</span>
+                <span className="font-mono text-xs tracking-[0.3em] text-[#0A0A0A]">SERIES</span>
                 <span className="h-px flex-1 max-w-24 bg-line" />
-                <span className="font-mono text-xs tracking-[0.3em] text-slate-500 uppercase">DFMA</span>
+                <span className="font-mono text-xs tracking-[0.3em] text-[#0A0A0A] uppercase">DFMA</span>
               </div>
-              <h3 className="font-syne text-3xl sm:text-4xl font-black uppercase tracking-tight text-slate-50">
+              <h3 className="font-syne text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#0A0A0A]">
                 DFMA Redesigns
               </h3>
-              <p className="mt-5 max-w-3xl text-base text-slate-400 leading-relaxed">
+              <p className="mt-5 max-w-3xl text-base text-[#0A0A0A] leading-relaxed">
                 This series takes everyday products and redesigns them to be easier to manufacture and assemble. I model how each product is built, then change the parts and fasteners so assembly takes fewer steps, while the product still looks and works the same for the person using it.
               </p>
             </div>
@@ -145,7 +145,7 @@ export default function Projects() {
           </div>
         </div>
         <Reveal delay={0.2}>
-          <p className="mt-10 font-mono text-xs tracking-[0.25em] text-slate-500 text-center">
+          <p className="mt-10 font-mono text-xs tracking-[0.25em] text-[#0A0A0A] text-center">
             MORE PROJECTS & CAD FILES AVAILABLE ON REQUEST
           </p>
         </Reveal>

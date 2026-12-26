@@ -8,8 +8,8 @@ export default function About() {
         <SectionHeading index="01 //" title="About Me" testid="about-heading" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <Reveal className="lg:col-span-8">
-            <div className="space-y-6 text-base sm:text-lg text-slate-400 leading-relaxed">
-              <p className="text-slate-200 font-medium text-lg sm:text-xl">{ABOUT.paragraphs[0]}</p>
+            <div className="space-y-6 text-base sm:text-lg text-[#0A0A0A] leading-relaxed">
+              <p className="text-[#0A0A0A] font-medium text-lg sm:text-xl">{ABOUT.paragraphs[0]}</p>
               {ABOUT.paragraphs.slice(1).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -17,11 +17,11 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.15} className="lg:col-span-4">
             <div className="corner-ticks border border-line/80 bg-card2/70 p-6 lg:p-7 space-y-6">
-              <div className="font-mono text-[0.625rem] tracking-[0.25em] text-cyanic">QUICK FACTS</div>
+              <div className="font-mono text-[0.625rem] tracking-[0.25em] text-[#0A0A0A]">QUICK FACTS</div>
               {ABOUT.facts.map((f) => (
                 <div key={f.label}>
-                  <div className="font-mono text-[0.625rem] tracking-[0.25em] text-slate-500">{f.label}</div>
-                  <div className="mt-1.5 text-sm text-slate-200 leading-relaxed">{f.value}</div>
+                  <div className="font-mono text-[0.625rem] tracking-[0.25em] text-[#0A0A0A]">{f.label}</div>
+                  <div className="mt-1.5 text-sm text-[#0A0A0A] leading-relaxed">{f.value}</div>
                 </div>
               ))}
             </div>

@@ -503,7 +503,167 @@ export const PROJECTS = [
       },
     ],
     links: [],
-  },  {
+  },
+  {
+    id: "project-card-tote-conveyor",
+    slug: "tote-conveyor",
+    title: "Tote conveyor for a fulfillment center",
+    category: "CONVEYOR DESIGN",
+    period: "",
+    metrics: ["115 kg full load", "123 ft/min belt speed", "0 clashes"],
+    description:
+      "I designed a 3-meter powered belt conveyor that moves loaded totes between workstations. I sized the drive and belt from the load, modeled every part in SolidWorks, and cleared all clashes before calling it done.",
+    image: "/projects/tote-conveyor/cover.png",
+    gallery: [],
+    tags: ["SolidWorks", "Belt Conveyor", "Drive Sizing", "Clash Detection"],
+    links: [],
+    writeup: [
+      {
+        heading: "The problem",
+        paragraphs: [
+          "I set the brief myself, based on a typical tote line. The conveyor has to take totes placed by hand or by a machine, carry them flat for 3 meters, and hand them to the next conveyor.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/hero.png", caption: "The finished SolidWorks model, seen from the operator side." },
+        ],
+      },
+      {
+        heading: "Requirements",
+        table: {
+          headers: ["Requirement", "Value"],
+          rows: [
+            ["Tote", "600 × 400 × 300 mm, up to 23 kg (51 lb)"],
+            ["Throughput", "1,500 totes per hour, one every 1.5 m of belt"],
+            ["Worst-case load", "Five totes end to end, 115 kg"],
+            ["Belt", "508 mm (20 in) wide, on a steel slider bed"],
+            ["Working height", "762 mm (30 in), can be lowered by up to 50 mm"],
+            ["Safety", "Guarded pinch points, and a stop cord along the operator side"],
+          ],
+        },
+      },
+      {
+        heading: "Sizing the drive and belt",
+        paragraphs: [
+          "The belt slides over a steel bed, so friction sets almost everything. I used the Siegling method for light conveyor belts with a friction value of 0.33. Siegling says worn, dirty surfaces can reach 1.5 times that, so I sized the drive for the worn case.",
+          "Belt pull = friction × gravity × (load + half the belt) + return rollers = 389 N clean, 582 N worn",
+        ],
+      },
+      {
+        heading: "Drive and belt results",
+        table: {
+          headers: ["Result", "Value", "Check"],
+          rows: [
+            ["Tight-side belt tension", "902 N, or 1.8 N per mm of width", "Assumed belt limit is 12 N per mm"],
+            ["Slack-side belt tension", "320 N", "Enough grip at 200° of wrap"],
+            ["Motor power needed, worn", "394 W", "0.55 kW motor leaves a 1.4 margin"],
+            ["Shaft torque at start-up, worn", "34 N·m", "Drive is rated 41 N·m"],
+            ["Drive shaft stress", "23 MPa", "Far below the yield of 1045 steel"],
+            ["Take-up travel needed", "10 mm", "35 mm available each way"],
+            ["Side rail sag, full load", "0.16 mm over 2 m", "Very stiff"],
+            ["Slider bed sag under one tote", "0.8 mm", "Bed is stiffened every 600 mm"],
+          ],
+        },
+      },
+      {
+        heading: "Drive end",
+        paragraphs: [
+          "A gearmotor slides straight onto the drive shaft, so there is no chain or belt drive to guard. A bolt through a rubber bushing stops the gearbox from turning. The drive pulley is rubber-covered for grip and slightly thicker in the middle, which keeps the belt centered.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/drive.png", caption: "Drive assembly" },
+          { src: "/projects/tote-conveyor/drive-installed.png", caption: "Installed on the frame" },
+          { src: "/projects/tote-conveyor/drive-exploded.png", caption: "Exploded drive: shaft, pulley, bearings, gearbox, motor and torque arm." },
+        ],
+      },
+      {
+        heading: "Belt path",
+        paragraphs: [
+          "A small roller next to each end pulley lifts the return belt. That raises the wrap around the drive pulley from 180° to 200°, so the belt can pull harder before it slips.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/wrap.png", caption: "Extra wrap at the drive pulley" },
+          { src: "/projects/tote-conveyor/belt.png", caption: "Near rail removed to show the belt" },
+        ],
+      },
+      {
+        heading: "Belt tensioning",
+        paragraphs: [
+          "Belt tension pulls the tail pulley toward the drive. Two screws push its bearings the other way, along slots in the side rails. Turning them separately also steers the belt if it drifts to one side.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/takeup.png", caption: "Take-up assembly" },
+          { src: "/projects/tote-conveyor/takeup-covered.png", caption: "Covered, with the screw still reachable" },
+        ],
+      },
+      {
+        heading: "Frame and stands",
+        paragraphs: [
+          "Two formed steel channels carry the bed, pulleys and guards. The stands telescope, so the belt can drop 25 or 50 mm to match the next conveyor or the operator.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/frame.png", caption: "Frame, bed and stands" },
+          { src: "/projects/tote-conveyor/stand.png", caption: "Adjustable stand" },
+        ],
+      },
+      {
+        heading: "Safety and ergonomics",
+        paragraphs: [
+          "Pinch points are covered. The end pulleys, shaft ends and return rollers all sit behind guards. The guards are yellow so a missing one is easy to spot.",
+          "The stop cord is within reach. It runs along the operator side to a switch with a red stop button.",
+          "Loading is at a good height. The belt sits at 762 mm, the height the NIOSH lifting equation treats as ideal. At a 40 cm reach, that equation still allows only about 14 kg even in ideal conditions. So hand-loaded totes should stay under 14 kg, and the 23 kg limit is for machine loading.",
+          "The loading end is open. The side guide on the operator side starts 950 mm in, so people don’t have to lift totes over it.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/far-side.png", caption: "The drive, control panel and motor are on the far side, away from the operator." },
+        ],
+      },
+      {
+        heading: "Clash detection",
+        paragraphs: [
+          "My first full model had 25 pairs of parts running into each other. Most were around the bearings, where covers, guards, rollers and bolts compete for space. I shared bolts between the covers and guards, trimmed the covers around the roller nuts, and moved the stop switch. SolidWorks then reported zero interferences across all 264 parts.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/exploded.png", caption: "Exploded view of the whole conveyor." },
+        ],
+      },
+      {
+        heading: "Main parts",
+        table: {
+          headers: ["Item", "Qty", "Type", "Notes"],
+          rows: [
+            ["Side rail", "2", "Made", "3 mm formed steel, 170 mm deep"],
+            ["Slider bed", "1", "Made", "3 mm galvanized, five stiffeners"],
+            ["Adjustable stand", "2", "Made", "50 and 60 mm square tube"],
+            ["Drive and tail pulleys", "2", "Made", "100 mm diameter"],
+            ["Drive shaft", "1", "Made", "1045 steel, 30 mm, stepped to 25 mm"],
+            ["Guards and covers", "6", "Made", "2 mm sheet, painted yellow"],
+            ["Conveyor belt", "1", "Bought", "2 mm thick, 508 mm wide"],
+            ["Gearmotor", "1", "Bought", "0.55 kW, 15:1, hollow shaft"],
+            ["Flange bearing", "4", "Bought", "UCFL205, 25 mm bore"],
+            ["Return roller", "4", "Bought", "48 mm diameter"],
+            ["Photo eye and reflector", "2", "Bought", "Detect totes at each end"],
+            ["Stop switch and cord", "1", "Bought", "Operator side"],
+            ["Control panel", "1", "Bought", "Speed drive and disconnect"],
+          ],
+        },
+        paragraphs: [
+          "The conveyor weighs about 243 kg without totes.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/side-rail.png", caption: "Side rail" },
+          { src: "/projects/tote-conveyor/slider-bed.png", caption: "Slider bed" },
+          { src: "/projects/tote-conveyor/drive-shaft.png", caption: "Drive shaft" },
+          { src: "/projects/tote-conveyor/drive-pulley.png", caption: "Drive pulley" },
+          { src: "/projects/tote-conveyor/bearing.png", caption: "Bearing housing" },
+          { src: "/projects/tote-conveyor/gearbox.png", caption: "Gearbox" },
+          { src: "/projects/tote-conveyor/upper-stand.png", caption: "Upper stand" },
+          { src: "/projects/tote-conveyor/lower-stand.png", caption: "Lower stand" },
+          { src: "/projects/tote-conveyor/tail-guard.png", caption: "Tail guard" },
+        ],
+      },
+    ],
+  },
+  {
     id: "project-card-vehicle-aero",
     slug: "vehicle-aerodynamics-cfd",
     title: "Effect of Accessories on Vehicle Aerodynamics - CFD Study",

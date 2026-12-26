@@ -18,17 +18,17 @@ export const SectionHeading = ({ index, title, blurb, testid }) => (
   <Reveal>
     <div data-testid={testid} className="mb-14 lg:mb-20">
       <div className="flex items-center gap-4 mb-5">
-        <span className="font-mono text-xs tracking-[0.3em] text-cyanic">{index}</span>
+        <span className="font-mono text-xs tracking-[0.3em] text-[#0A0A0A]">{index}</span>
         <span className="h-px flex-1 max-w-24 bg-line" />
-        <span className="font-mono text-xs tracking-[0.3em] text-slate-500 uppercase">
+        <span className="font-mono text-xs tracking-[0.3em] text-[#0A0A0A] uppercase">
           {title.split(" ")[0]}
         </span>
       </div>
-      <h2 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-slate-50">
+      <h2 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A0A0A]">
         {title}
       </h2>
       {blurb && (
-        <p className="mt-5 max-w-2xl text-base text-slate-400 leading-relaxed">{blurb}</p>
+        <p className="mt-5 max-w-2xl text-base text-[#0A0A0A] leading-relaxed">{blurb}</p>
       )}
     </div>
   </Reveal>

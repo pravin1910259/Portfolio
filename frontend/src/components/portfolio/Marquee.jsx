@@ -11,10 +11,10 @@ export default function Marquee() {
         {row.map((item, i) => (
           <span
             key={i}
-            className="flex items-center font-mono text-xs sm:text-sm tracking-[0.3em] text-slate-500 whitespace-nowrap"
+            className="flex items-center font-mono text-xs sm:text-sm tracking-[0.3em] text-[#0A0A0A] whitespace-nowrap"
           >
             <span className="px-6">{item}</span>
-            <span className="text-cyanic/50">//</span>
+            <span className="text-[#0A0A0A]">//</span>
           </span>
         ))}
       </div>

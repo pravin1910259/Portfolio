@@ -10,9 +10,9 @@ function ReservedBlock({ icon: Icon, title, note, testid }) {
       data-testid={testid}
       className="border border-dashed border-line px-6 py-10 text-center bg-panel/40"
     >
-      <Icon size={20} className="mx-auto text-cyanic mb-3" strokeWidth={1.5} />
-      <div className="font-mono text-[0.6875rem] tracking-[0.25em] text-slate-400">{title}</div>
-      <div className="mt-2 font-mono text-[0.625rem] tracking-[0.15em] text-slate-500">{note}</div>
+      <Icon size={20} className="mx-auto text-[#0A0A0A] mb-3" strokeWidth={1.5} />
+      <div className="font-mono text-[0.6875rem] tracking-[0.25em] text-[#0A0A0A]">{title}</div>
+      <div className="mt-2 font-mono text-[0.625rem] tracking-[0.15em] text-[#0A0A0A]">{note}</div>
     </div>
   );
 }
@@ -32,9 +32,9 @@ export default function DetailPage({ type }) {
 
   if (!item) {
     return (
-      <div className="min-h-screen bg-obsidian text-slate-200 font-dmsans flex flex-col items-center justify-center gap-6 px-6">
-        <p className="font-mono text-xs tracking-[0.3em] text-slate-500">PAGE NOT FOUND</p>
-        <Link to="/" data-testid="detail-back-notfound" className="font-mono text-xs tracking-[0.2em] text-cyanic border border-cyanic/40 px-5 py-3 hover:bg-cyanic hover:text-obsidian transition-colors">
+      <div className="min-h-screen bg-obsidian text-[#0A0A0A] font-dmsans flex flex-col items-center justify-center gap-6 px-6">
+        <p className="font-mono text-xs tracking-[0.3em] text-[#0A0A0A]">PAGE NOT FOUND</p>
+        <Link to="/" data-testid="detail-back-notfound" className="font-mono text-xs tracking-[0.2em] text-[#0A0A0A] border border-cyanic/40 px-5 py-3 hover:bg-cyanic hover:text-obsidian transition-colors">
           ← BACK TO PORTFOLIO
         </Link>
       </div>
@@ -44,18 +44,18 @@ export default function DetailPage({ type }) {
   const isProject = type === "project";
 
   return (
-    <div className="min-h-screen bg-obsidian text-slate-100 font-dmsans antialiased">
+    <div className="min-h-screen bg-obsidian text-[#0A0A0A] font-dmsans antialiased">
       <div className="relative z-10">
         <header className="border-b border-line/70 bg-obsidian/80 backdrop-blur-xl sticky top-0 z-40">
           <div className="mx-auto max-w-5xl px-4 sm:px-8 h-16 flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3">
               <span className="font-syne font-black text-xs tracking-tight px-2.5 py-1.5 bg-slate-50 text-white">PS</span>
-              <span className="font-syne font-bold text-slate-50">Pravin Salla</span>
+              <span className="font-syne font-bold text-[#0A0A0A]">Pravin Salla</span>
             </Link>
             <Link
               to="/"
               data-testid="detail-back-link"
-              className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.25em] text-slate-400 hover:text-cyanic transition-colors"
+              className="flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.25em] text-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
             >
               <ArrowLeft size={14} />
               BACK
@@ -65,20 +65,20 @@ export default function DetailPage({ type }) {
 
         <main className="mx-auto max-w-5xl px-4 sm:px-8 py-16 lg:py-24">
           <div className="mb-12">
-            <div className="font-mono text-[0.6875rem] tracking-[0.3em] text-cyanic mb-4">
+            <div className="font-mono text-[0.6875rem] tracking-[0.3em] text-[#0A0A0A] mb-4">
               {isProject ? item.category : item.organization}
             </div>
-            <h1 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-50 leading-tight">
+            <h1 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A0A0A] leading-tight">
               {item.title}
             </h1>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               {item.period && (
-                <span className="font-mono text-xs tracking-[0.2em] text-slate-300 border border-line px-3 py-1.5">
+                <span className="font-mono text-xs tracking-[0.2em] text-[#0A0A0A] border border-line px-3 py-1.5">
                   {item.period}
                 </span>
               )}
               {item.location && (
-                <span className="flex items-center gap-1.5 font-mono text-xs text-slate-500">
+                <span className="flex items-center gap-1.5 font-mono text-xs text-[#0A0A0A]">
                   <MapPin size={12} />
                   {item.location}
                 </span>
@@ -95,14 +95,14 @@ export default function DetailPage({ type }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-8 space-y-10">
               <section data-testid="detail-overview">
-                <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-cyanic mb-5">OVERVIEW</h2>
+                <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-[#0A0A0A] mb-5">OVERVIEW</h2>
                 {isProject ? (
-                  <p className="text-base sm:text-lg text-slate-400 leading-relaxed">{item.description}</p>
+                  <p className="text-base sm:text-lg text-[#0A0A0A] leading-relaxed">{item.description}</p>
                 ) : (
                   <ul className="space-y-3">
                     {item.highlights.map((h, i) => (
-                      <li key={i} className="flex gap-3 text-base text-slate-400 leading-relaxed">
-                        <span className="text-cyanic font-mono mt-0.5 shrink-0">▸</span>
+                      <li key={i} className="flex gap-3 text-base text-[#0A0A0A] leading-relaxed">
+                        <span className="text-[#0A0A0A] font-mono mt-0.5 shrink-0">▸</span>
                         {h}
                       </li>
                     ))}
@@ -116,7 +116,7 @@ export default function DetailPage({ type }) {
                     key={sec.heading}
                     data-testid={`detail-writeup-${sec.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
                   >
-                    <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-cyanic mb-5">
+                    <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-[#0A0A0A] mb-5">
                       {sec.heading.toUpperCase()}
                     </h2>
                     <div className="space-y-4">
@@ -126,7 +126,7 @@ export default function DetailPage({ type }) {
                             <thead>
                               <tr className="bg-panel">
                                 {sec.table.headers.map((h) => (
-                                  <th key={h} className="font-mono text-[0.625rem] tracking-[0.2em] text-slate-500 text-left px-4 py-3 border-b border-line uppercase">
+                                  <th key={h} className="font-mono text-[0.625rem] tracking-[0.2em] text-[#0A0A0A] text-left px-4 py-3 border-b border-line uppercase">
                                     {h}
                                   </th>
                                 ))}
@@ -138,7 +138,7 @@ export default function DetailPage({ type }) {
                                   {row.map((cell, ci) => (
                                     <td
                                       key={ci}
-                                      className={`px-4 py-3 ${ci === 0 ? "text-slate-100 font-medium" : "font-mono text-slate-400"} ${cell.startsWith("−") || cell.startsWith("-1") ? "text-cyanic" : ""} ${cell.startsWith("+") && cell.includes("%") ? "text-red-600" : ""}`}
+                                      className={`px-4 py-3 ${ci === 0 ? "text-[#0A0A0A] font-medium" : "font-mono text-[#0A0A0A]"} ${cell.startsWith("−") || cell.startsWith("-1") ? "text-[#0A0A0A]" : ""} ${cell.startsWith("+") && cell.includes("%") ? "text-[#0A0A0A]" : ""}`}
                                     >
                                       {cell}
                                     </td>
@@ -150,19 +150,19 @@ export default function DetailPage({ type }) {
                         </div>
                       )}
                       {sec.paragraphs?.map((p, i) => (
-                        <p key={i} className="text-base text-slate-400 leading-relaxed">{p}</p>
+                        <p key={i} className="text-base text-[#0A0A0A] leading-relaxed">{p}</p>
                       ))}
                       {sec.items?.map((it, i) => (
-                        <p key={i} className="text-base text-slate-400 leading-relaxed">
-                          <span className="text-ember font-medium">{it.lead}</span>{" "}
+                        <p key={i} className="text-base text-[#0A0A0A] leading-relaxed">
+                          <span className="text-[#0A0A0A] font-medium">{it.lead}</span>{" "}
                           {it.text}
                         </p>
                       ))}
                       {sec.bullets && (
                         <ul className="space-y-2.5">
                           {sec.bullets.map((b, i) => (
-                            <li key={i} className="flex gap-3 text-base text-slate-400 leading-relaxed">
-                              <span className="text-cyanic font-mono mt-0.5 shrink-0">▸</span>
+                            <li key={i} className="flex gap-3 text-base text-[#0A0A0A] leading-relaxed">
+                              <span className="text-[#0A0A0A] font-mono mt-0.5 shrink-0">▸</span>
                               {b}
                             </li>
                           ))}
@@ -177,7 +177,7 @@ export default function DetailPage({ type }) {
                           >
                             <img src={fig.src} alt={fig.caption} className="w-full h-auto" />
                           </button>
-                          <figcaption className="px-4 py-3 border-t border-line font-mono text-[0.625rem] tracking-wide text-slate-500 leading-relaxed">
+                          <figcaption className="px-4 py-3 border-t border-line font-mono text-[0.625rem] tracking-wide text-[#0A0A0A] leading-relaxed">
                             {fig.caption}
                           </figcaption>
                         </figure>
@@ -206,10 +206,10 @@ export default function DetailPage({ type }) {
             <aside className="lg:col-span-4 space-y-8">
               {(item.tags || item.tools) && (
                 <div>
-                  <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-cyanic mb-4">TOOLS & METHODS</h2>
+                  <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-[#0A0A0A] mb-4">TOOLS & METHODS</h2>
                   <div className="flex flex-wrap gap-2">
                     {(item.tags || item.tools).map((t) => (
-                      <span key={t} className="font-mono text-[0.625rem] tracking-widest text-slate-400 border border-line px-2.5 py-1.5">
+                      <span key={t} className="font-mono text-[0.625rem] tracking-widest text-[#0A0A0A] border border-line px-2.5 py-1.5">
                         {t.toUpperCase()}
                       </span>
                     ))}
@@ -218,10 +218,10 @@ export default function DetailPage({ type }) {
               )}
               {item.metrics && (
                 <div>
-                  <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-cyanic mb-4">KEY NUMBERS</h2>
+                  <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-[#0A0A0A] mb-4">KEY NUMBERS</h2>
                   <div className="space-y-2">
                     {item.metrics.map((m) => (
-                      <div key={m} className="font-mono text-xs tracking-wider text-ember border-l-2 border-ember/50 pl-3 py-1">
+                      <div key={m} className="font-mono text-xs tracking-wider text-[#0A0A0A] border-l-2 border-ember/50 pl-3 py-1">
                         {m}
                       </div>
                     ))}
@@ -230,7 +230,7 @@ export default function DetailPage({ type }) {
               )}
               {item.links && item.links.length > 0 && (
                 <div>
-                  <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-cyanic mb-4">DOCUMENTS</h2>
+                  <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-[#0A0A0A] mb-4">DOCUMENTS</h2>
                   <div className="flex flex-col gap-3">
                     {item.links.map((link) => (
                       <a
@@ -239,7 +239,7 @@ export default function DetailPage({ type }) {
                         href={link.url}
                         target={link.url.startsWith("http") ? "_blank" : undefined}
                         rel="noopener noreferrer"
-                        className="font-mono text-[0.6875rem] tracking-[0.2em] text-cyanic border border-cyanic/40 px-4 py-3 hover:bg-cyanic hover:text-obsidian transition-colors text-center"
+                        className="font-mono text-[0.6875rem] tracking-[0.2em] text-[#0A0A0A] border border-cyanic/40 px-4 py-3 hover:bg-cyanic hover:text-obsidian transition-colors text-center"
                       >
                         {link.label} ↗
                       </a>
@@ -252,7 +252,7 @@ export default function DetailPage({ type }) {
 
           {gallery.length > 0 && (
             <section className="mt-16" data-testid="detail-gallery">
-              <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-cyanic mb-6">
+              <h2 className="font-mono text-[0.6875rem] tracking-[0.3em] text-[#0A0A0A] mb-6">
                 PHOTO GALLERY - {gallery.length} PHOTOS
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -277,7 +277,7 @@ export default function DetailPage({ type }) {
         </main>
 
         <footer className="border-t border-line/70 py-8 text-center">
-          <Link to="/" className="font-mono text-[0.6875rem] tracking-[0.25em] text-slate-500 hover:text-cyanic transition-colors">
+          <Link to="/" className="font-mono text-[0.6875rem] tracking-[0.25em] text-[#0A0A0A] hover:text-[#0A0A0A] transition-colors">
             ← BACK TO PORTFOLIO
           </Link>
         </footer>

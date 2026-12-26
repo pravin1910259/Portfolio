@@ -12,7 +12,7 @@ export default function Hero({ onNavigate }) {
     >
       <div className="mx-auto max-w-7xl w-full">
         <MaskedLine delay={0.2}>
-          <span className="font-mono text-[0.6875rem] sm:text-xs tracking-[0.35em] text-cyanic">
+          <span className="font-mono text-[0.6875rem] sm:text-xs tracking-[0.35em] text-[#0A0A0A]">
             PORTFOLIO - MECHANICAL ENGINEER - 2026
           </span>
         </MaskedLine>
@@ -20,11 +20,11 @@ export default function Hero({ onNavigate }) {
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-x-10 items-start">
           <h1 className="lg:col-span-7 font-syne font-black uppercase leading-[0.85] tracking-tighter">
             <MaskedLine delay={0.35} className="pr-4">
-              <span className="text-6xl sm:text-8xl lg:text-9xl text-slate-50">Pravin</span>
+              <span className="text-6xl sm:text-8xl lg:text-9xl text-[#0A0A0A]">Pravin</span>
             </MaskedLine>
             <MaskedLine delay={0.5} className="pr-4">
-              <span className="text-6xl sm:text-8xl lg:text-9xl text-slate-50">
-                Salla<span className="text-cyanic">.</span>
+              <span className="text-6xl sm:text-8xl lg:text-9xl text-[#0A0A0A]">
+                Salla<span className="text-[#0A0A0A]">.</span>
               </span>
             </MaskedLine>
           </h1>
@@ -35,8 +35,8 @@ export default function Hero({ onNavigate }) {
             transition={{ delay: 0.85, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="mt-12 lg:col-span-7 lg:row-start-2"
           >
-            <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
-              <span className="text-slate-50 font-semibold">Design. Simulate. Build.</span>{" "}
+            <p className="text-base sm:text-lg text-[#0A0A0A] leading-relaxed max-w-xl">
+              <span className="text-[#0A0A0A] font-semibold">Design. Simulate. Build.</span>{" "}
               {PROFILE.intro}
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -52,7 +52,7 @@ export default function Hero({ onNavigate }) {
                 data-testid="hero-btn-download-resume"
                 href={PROFILE.resumeUrl}
                 download="Pravin_Salla_Resume.pdf"
-                className="flex items-center gap-3 border border-line text-slate-50 font-mono text-xs tracking-[0.2em] px-7 py-4 hover:bg-slate-50 hover:text-white transition-colors"
+                className="flex items-center gap-3 border border-line text-[#0A0A0A] font-mono text-xs tracking-[0.2em] px-7 py-4 hover:bg-slate-50 hover:text-white transition-colors"
               >
                 <FileDown size={15} />
                 DOWNLOAD RESUME
@@ -86,8 +86,8 @@ export default function Hero({ onNavigate }) {
         >
           {PROFILE.metrics.map((m) => (
             <div key={m.label} className="border-r border-b border-line px-5 py-5">
-              <div className="font-syne text-xl sm:text-2xl font-bold text-cyanic">{m.value}</div>
-              <div className="mt-1 font-mono text-[0.5625rem] sm:text-[0.625rem] tracking-[0.18em] text-slate-500">
+              <div className="font-syne text-xl sm:text-2xl font-bold text-[#0A0A0A]">{m.value}</div>
+              <div className="mt-1 font-mono text-[0.5625rem] sm:text-[0.625rem] tracking-[0.18em] text-[#0A0A0A]">
                 {m.label}
               </div>
             </div>

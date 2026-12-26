@@ -40,9 +40,9 @@ export default function Navbar({ onNavigate }) {
               key={l.hash}
               data-testid={l.testid}
               onClick={() => go(l.hash)}
-              className="font-mono text-xs tracking-widest text-slate-400 hover:text-cyanic transition-colors uppercase"
+              className="font-mono text-xs tracking-widest text-[#0A0A0A] hover:text-[#0A0A0A] transition-colors uppercase"
             >
-              <span className="text-cyanic/60 mr-1">{l.num}.</span>
+              <span className="text-[#0A0A0A] mr-1">{l.num}.</span>
               {l.label}
             </button>
           ))}
@@ -62,7 +62,7 @@ export default function Navbar({ onNavigate }) {
 
         <button
           data-testid="nav-mobile-menu-button"
-          className="lg:hidden text-slate-300"
+          className="lg:hidden text-[#0A0A0A]"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -77,9 +77,9 @@ export default function Navbar({ onNavigate }) {
               key={l.hash}
               data-testid={`${l.testid}-mobile`}
               onClick={() => go(l.hash)}
-              className="text-left font-mono text-sm tracking-widest text-slate-300 hover:text-cyanic uppercase"
+              className="text-left font-mono text-sm tracking-widest text-[#0A0A0A] hover:text-[#0A0A0A] uppercase"
             >
-              <span className="text-cyanic/60 mr-2">{l.num}.</span>
+              <span className="text-[#0A0A0A] mr-2">{l.num}.</span>
               {l.label}
             </button>
           ))}
@@ -87,7 +87,7 @@ export default function Navbar({ onNavigate }) {
             data-testid="nav-cta-resume-mobile"
             href={PROFILE.resumeUrl}
             download="Pravin_Salla_Resume.pdf"
-            className="flex items-center gap-2 text-cyanic font-mono text-sm tracking-widest"
+            className="flex items-center gap-2 text-[#0A0A0A] font-mono text-sm tracking-widest"
           >
             <FileDown size={14} />
             DOWNLOAD RESUME

@@ -45,7 +45,7 @@ function MainPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-obsidian text-slate-100 font-dmsans antialiased overflow-x-clip">
+    <div className="min-h-screen bg-obsidian text-[#0A0A0A] font-dmsans antialiased overflow-x-clip">
       <div className="relative z-10">
         <Navbar onNavigate={scrollTo} />
         <main>
