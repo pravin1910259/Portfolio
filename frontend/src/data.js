@@ -182,7 +182,7 @@ export const PROJECTS = [
           "I set the brief myself, based on a typical tote line. The conveyor has to take totes placed by hand or by a machine, carry them flat for 3 meters, and hand them to the next conveyor.",
         ],
         figures: [
-          { src: "/projects/tote-conveyor/hero.png", caption: "The finished SolidWorks model, seen from the operator side." },
+          { src: "/projects/tote-conveyor/hero.png", caption: "The finished SolidWorks model." },
         ],
       },
       {
@@ -277,7 +277,6 @@ export const PROJECTS = [
         heading: "Safety and ergonomics",
         paragraphs: [
           "Main pinch points are guarded. Covers sit over the shaft ends, below the return belt and around both end pulleys. My first version left open slots above the end guards, 64 mm at the tail and 21 mm at the head, wide enough for a hand. I closed both to about 4 mm from the belt. The tail plate has slots, so it can be moved to keep that gap when the belt is tensioned.",
-          "A strip about 36 mm wide is still open beside each edge of the belt at the pulleys. It should be covered, or shown to be safe against ISO 13857 reach distances in the risk assessment, before anyone builds this.",
         ],
         figures: [
           { src: "/projects/tote-conveyor/drive-slot.png", caption: "Drive end, slot closed" },
@@ -786,6 +785,113 @@ export const PROJECTS = [
           "The biggest gain came from rethinking the bottom of the blender, not just swapping screws for snaps. One new panel removed a part, three screws and the awkward cord step at once.",
           "The model is scaled from teardown photos, the times come from DFA charts, and the redesign has not been built. I would prototype the bottom panel first, because its hooks carry load when the suction feet stick to the counter.",
           "Part list from iFixit.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "project-card-roomba-dfma",
+    slug: "roomba-bumper-dfma",
+    series: "dfma",
+    title: "Robot Vacuum Bumper Redesign (DFMA)",
+    category: "DFMA REDESIGN",
+    period: "",
+    metrics: ["12 to 2 screws", "59% less assembly time", "DFA index 17.7"],
+    description:
+      "I redesigned the front bumper of the Roomba i-series robot vacuum for easier assembly. Hooks and snaps replaced 10 of its 12 screws and cut its assembly time by 59%.",
+    image: "/projects/roomba-dfma/cover.png",
+    gallery: [],
+    tags: ["SolidWorks", "DFMA", "Boothroyd-Dewhurst", "Snap-fit"],
+    links: [],
+    writeup: [
+      {
+        heading: "Approach",
+        paragraphs: [
+          "The front half of a Roomba is a sliding bumper that tells the robot when it has hit something. A thin curved strip underneath holds it on, and that strip takes ten identical screws. Two more hold the sensor on top. I wanted to see how many of the twelve were really needed.",
+          "I counted the parts from iFixit guides for the Roomba i4 and i7 and an independent i7 teardown. iRobot publishes a 3D model and dimensioned drawings of the Create 3, an educational robot based on the Roomba i3. I took the outline and screw positions from those, then modeled the inside of the bumper from the teardown photos.",
+          "I scored each assembly step with the Boothroyd-Dewhurst DFA method. Screws take 94 of the 124 seconds, so that is where I focused.",
+        ],
+        figures: [
+          { src: "/projects/roomba-dfma/hero.png", caption: "SolidWorks model of the robot. The front bumper is the blue-gray part." },
+          { src: "/projects/roomba-dfma/original.png", caption: "My model of the original robot. The strip is shown in orange." },
+          { src: "/projects/roomba-dfma/exploded.png", caption: "Exploded views from below. Ten screws are gone in the redesign." },
+        ],
+      },
+      {
+        heading: "A strip that hooks on",
+        paragraphs: [
+          "Eight hooks on the strip slide forward over ledges inside the bumper, replacing eight screws. The two end screws stay, and they stop the strip from sliding back. To take it apart, you remove those two screws and slide the strip off.",
+          "I chose sliding hooks over snaps because the bumper gets hit all day, and hooks do not have to bend. Each hook is a small box with side walls, which keeps the thin strip stiff, and its inside corner is rounded to reduce stress. An opening below each one means the strip can be molded without moving mold pieces.",
+          "The hooks carry the most load if someone picks the robot up by its bumper. With the 3.4 kg robot jerked upward at 3 g, and only two of the eight hooks holding, a hand calculation gives about 25 MPa in the roof of each hook. ABS yields at roughly 40 MPa. A normal bump puts well under 1 N on the hooks, because the spring and rubber stops take the hit.",
+        ],
+        figures: [
+          { src: "/projects/roomba-dfma/hooks.png", caption: "The boxed hooks on the strip (orange) close over ledges in the bumper." },
+        ],
+      },
+      {
+        heading: "A sensor that snaps in",
+        paragraphs: [
+          "Two molded arms with rounded roots replace the sensor’s two screws. Each arm bends 1.0 mm during assembly, about 1.0% strain. The Bayer snap-fit guide allows about 2.4% for polycarbonate that is snapped repeatedly. Pushing the sensor in takes about 19 N, an easy thumb press.",
+          "The arms also have to hold if someone presses down on the sensor. A 100 N push stresses them to about 37 MPa, against a typical yield of about 60 MPa for polycarbonate.",
+        ],
+        figures: [
+          { src: "/projects/roomba-dfma/sensor.png", caption: "Sensor mounting from below. Molded arms and wire guides replace the two screws and the loose wire." },
+        ],
+      },
+      {
+        heading: "Guides for the wire",
+        paragraphs: [
+          "The i7 teardown called the sensor wire tricky to route. Two pairs of molded posts now show where it goes and keep it away from the moving parts. This adds about 4 seconds, but it makes the wire harder to trap.",
+        ],
+      },
+      {
+        heading: "A lip to keep dust out",
+        paragraphs: [
+          "The same teardown found dust building up behind the bumper, where it can blind the sensors that spot walls. I added a small lip along the inside edge that cuts the gap above the chassis from 4.5 mm to 1 mm. This does not save any assembly time. It targets a problem owners have to deal with.",
+        ],
+      },
+      {
+        heading: "What I chose not to change",
+        paragraphs: [
+          "I kept the metal spring and rubber stops, because they set how the bumper feels when it hits something. The model still allows 4.5 mm of bumper travel with nothing touching. I also left the bottom cover alone. Its five screws stay attached when loosened, and owners open it to replace the battery and wheels.",
+        ],
+      },
+      {
+        heading: "Results",
+        table: {
+          headers: ["Measure", "Original", "Redesign", "Change"],
+          rows: [
+            ["Parts", "15", "5", "-10"],
+            ["Screws", "12", "2", "-10"],
+            ["Fastening time", "94 s", "16 s", "-83%"],
+            ["Assembly time", "124 s", "51 s", "-59%"],
+            ["DFA index (higher is better)", "7.2", "17.7", "+10.5"],
+          ],
+        },
+      },
+      {
+        heading: "Where the savings came from",
+        table: {
+          headers: ["Change", "Parts removed", "Time saved"],
+          rows: [
+            ["Hooks on the strip", "8", "61 s"],
+            ["Snap-in sensor", "2", "16 s"],
+            ["Wire guides", "0", "-4 s"],
+            ["Total", "10", "73 s"],
+          ],
+        },
+        paragraphs: [
+          "These percentages cover the bumper only, not the whole robot. The sensor and its wire count as one part.",
+          "I estimate a saving of $0.27 per robot built in China, or $1.38 in the US. That assumes labor at $6.50 and $39.51 per hour, 40% overhead, 85% plant efficiency and $0.01 per screw. It also includes $40,000 of assumed extra mold work spread over one million robots.",
+          "Payback: before mold cost, each robot built in China saves $0.22 in labor and $0.10 in screws, less $0.01 of extra plastic. That is $0.31, so the $40,000 is paid back after about 130,000 robots. In the US it would take about 28,000.",
+        ],
+      },
+      {
+        heading: "Takeaways",
+        paragraphs: [
+          "The strip only needs to be stopped from dropping and from sliding. Hooks do the first job and two screws do the second, so the other eight screws were not needed.",
+          "The outside follows iRobot’s published model to within a few millimeters. The inside is my reading of teardown photos, so hidden details may differ from the real part. The assembly times come from DFA charts, and the redesign has not been built or tested. The strength checks are hand calculations for a single load, so repeated bumps, drops and long-term wear are still unknown.",
+          "I would prototype the hooks and sensor arms first and run repeated bump tests. I would also check how well the lip keeps dust out, and confirm that the ledges can use the sideways mold pieces that the bumper’s inner ribs already seem to need.",
         ],
       },
     ],

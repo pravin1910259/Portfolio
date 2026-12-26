@@ -1,11 +1,11 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal, SectionHeading } from "./shared";
 import { PROJECTS } from "@/data";
 
-function ProjectCard({ project, index, className }) {
-  return (
-    <Reveal delay={index * 0.1} className={className}>
+function ProjectCard({ project, index, className, reveal = true }) {
+  const card = (
       <article
         data-testid={project.id}
         className="group relative border border-line/80 bg-card2/70 overflow-hidden h-full flex flex-col hover:border-cyanic/40 transition-colors duration-300"
@@ -92,11 +92,87 @@ function ProjectCard({ project, index, className }) {
           </div>
         </div>
       </article>
+  );
+
+  if (!reveal) {
+    return <div className={className}>{card}</div>;
+  }
+
+  return (
+    <Reveal delay={index * 0.1} className={className}>
+      {card}
+    </Reveal>
+  );
+}
+
+function DfmaSlider({ projects }) {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(2);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const update = () => setVisible(media.matches ? 2 : 1);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  const maxIndex = Math.max(0, projects.length - visible);
+  const safeIndex = Math.min(index, maxIndex);
+  const canPrev = safeIndex > 0;
+  const canNext = safeIndex < maxIndex;
+
+  useEffect(() => {
+    setIndex((current) => Math.min(current, maxIndex));
+  }, [maxIndex]);
+
+  return (
+    <Reveal>
+      <div className="flex items-center justify-end gap-3 mb-6">
+        <button
+          type="button"
+          data-testid="dfma-prev"
+          aria-label="Previous DFMA project"
+          disabled={!canPrev}
+          onClick={() => setIndex((current) => Math.max(0, Math.min(current, maxIndex) - 1))}
+          className="flex items-center justify-center w-11 h-11 border border-line text-[#0A0A0A] hover:border-cyanic disabled:opacity-30 disabled:hover:border-line transition-colors"
+        >
+          <ChevronLeft size={20} />
+        </button>
+        <button
+          type="button"
+          data-testid="dfma-next"
+          aria-label="Next DFMA project"
+          disabled={!canNext}
+          onClick={() => setIndex((current) => Math.min(maxIndex, Math.min(current, maxIndex) + 1))}
+          className="flex items-center justify-center w-11 h-11 border border-line text-[#0A0A0A] hover:border-cyanic disabled:opacity-30 disabled:hover:border-line transition-colors"
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
+      <div className="overflow-hidden">
+        <div
+          className="flex transition-transform duration-500 ease-out"
+          style={{ transform: `translateX(-${safeIndex * (100 / visible)}%)` }}
+        >
+          {projects.map((project, projectIndex) => (
+            <div
+              key={project.id}
+              className="shrink-0 px-3 lg:px-4"
+              style={{ width: `${100 / visible}%` }}
+            >
+              <ProjectCard project={project} index={projectIndex} reveal={false} />
+            </div>
+          ))}
+        </div>
+      </div>
     </Reveal>
   );
 }
 
 export default function Projects() {
+  const dfmaProjects = PROJECTS.filter((project) => project.series === "dfma");
+
   return (
     <section data-testid="projects-section" className="px-4 sm:px-8 lg:px-12 py-24 lg:py-32 bg-panel/40 border-y border-line/50">
       <div className="mx-auto max-w-7xl">
@@ -116,16 +192,7 @@ export default function Projects() {
               </p>
             </div>
           </Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-            {PROJECTS.filter((project) => project.series === "dfma").map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                className={project.span === "wide" ? "lg:col-span-2" : undefined}
-              />
-            ))}
-          </div>
+          <DfmaSlider projects={dfmaProjects} />
         </div>
         <div id="projects" className="mt-20 lg:mt-28">
           <SectionHeading
