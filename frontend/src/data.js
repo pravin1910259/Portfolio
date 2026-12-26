@@ -193,32 +193,42 @@ export const PROJECTS = [
             ["Tote", "600 × 400 × 300 mm, up to 23 kg (51 lb)"],
             ["Throughput", "1,500 totes per hour, one every 1.5 m of belt"],
             ["Worst-case load", "Five totes end to end, 115 kg"],
-            ["Belt", "508 mm (20 in) wide, on a steel slider bed"],
+            ["Belt", "508 mm (20 in) wide two-ply belt on a steel slider bed"],
             ["Working height", "762 mm (30 in), can be lowered by up to 50 mm"],
-            ["Safety", "Guarded pinch points, and a stop cord along the operator side"],
+            ["Safety", "Guards at pinch points, and a stop cord along the operator side"],
           ],
         },
       },
       {
-        heading: "Sizing the drive and belt",
+        heading: "Design basis and assumptions",
         paragraphs: [
-          "The belt slides over a steel bed, so friction sets almost everything. I used the Siegling method for light conveyor belts with a friction value of 0.33. Siegling says worn, dirty surfaces can reach 1.5 times that, so I sized the drive for the worn case.",
-          "Belt pull = friction × gravity × (load + half the belt) + return rollers = 389 N clean, 582 N worn",
+          "This is a concept design for a typical industrial tote conveyor, not a job for a specific customer.",
+          "Requirements I set: the load, throughput, length, height and speed. They are targets for the design, not measurements from a real site.",
+          "Values I assumed: friction, drive efficiency, start-up time and shaft stress factors. Each is stated where it is used.",
+          "Still to be confirmed: the belt, gearbox and motor ratings with suppliers, and the guarding, emergency stop and stopping distance through a risk assessment and testing.",
         ],
       },
       {
-        heading: "Drive and belt results",
+        heading: "Sizing the drive and belt",
+        paragraphs: [
+          "The belt slides over a steel bed, so friction sets almost everything. I used the Siegling method for light conveyor belts. Its friction value of 0.33 already covers worn, dirty surfaces. I then added a 1.5 allowance on friction, so the parts are sized for more than the expected pull. The full working is at the end of this report.",
+        ],
+      },
+      {
+        heading: "Drive and belt checks",
         table: {
-          headers: ["Result", "Value", "Check"],
+          headers: ["Check", "Result", "Limit", "Margin"],
           rows: [
-            ["Tight-side belt tension", "902 N, or 1.8 N per mm of width", "Assumed belt limit is 12 N per mm"],
-            ["Slack-side belt tension", "320 N", "Enough grip at 200° of wrap"],
-            ["Motor power needed, worn", "394 W", "0.55 kW motor leaves a 1.4 margin"],
-            ["Shaft torque at start-up, worn", "34 N·m", "Drive is rated 41 N·m"],
-            ["Drive shaft stress", "23 MPa", "Far below the yield of 1045 steel"],
-            ["Take-up travel needed", "10 mm", "35 mm available each way"],
-            ["Side rail sag, full load", "0.16 mm over 2 m", "Very stiff"],
-            ["Slider bed sag under one tote", "0.8 mm", "Bed is stiffened every 600 mm"],
+            ["Belt pull", "389 N expected", "582 N design value", "1.5"],
+            ["Motor power, design pull", "394 W", "550 W", "1.4"],
+            ["Motor torque at start-up", "2.8 N·m", "3.0 N·m, or 4.5 N·m briefly", "1.07, or 1.6"],
+            ["Belt tension, tight side", "1,434 N (2.8 N/mm)", "11.25 N/mm allowed", "4.0"],
+            ["Pulley grip needed", "0.15 friction", "About 0.3, dry rubber", "2.0"],
+            ["Drive shaft stress", "52 MPa", "530 MPa yield", "10 static, 1.8 fatigue"],
+            ["Bearing life", "175,000 hours", "", ""],
+            ["Take-up travel", "16 mm", "35 mm available", "2.2"],
+            ["Side rail sag", "0.12 mm over 2 m", "", ""],
+            ["Slider bed sag, one tote", "0.7 mm", "", ""],
           ],
         },
       },
@@ -266,9 +276,19 @@ export const PROJECTS = [
       {
         heading: "Safety and ergonomics",
         paragraphs: [
-          "Pinch points are covered. The end pulleys, shaft ends and return rollers all sit behind guards. The guards are yellow so a missing one is easy to spot.",
+          "Main pinch points are guarded. Covers sit over the shaft ends, below the return belt and around both end pulleys. My first version left open slots above the end guards, 64 mm at the tail and 21 mm at the head, wide enough for a hand. I closed both to about 4 mm from the belt. The tail plate has slots, so it can be moved to keep that gap when the belt is tensioned.",
+          "A strip about 36 mm wide is still open beside each edge of the belt at the pulleys. It should be covered, or shown to be safe against ISO 13857 reach distances in the risk assessment, before anyone builds this.",
+        ],
+        figures: [
+          { src: "/projects/tote-conveyor/drive-slot.png", caption: "Drive end, slot closed" },
+          { src: "/projects/tote-conveyor/tail-slot.png", caption: "Tail end, with the sliding plate" },
+        ],
+      },
+      {
+        heading: "Stop cord and loading",
+        paragraphs: [
           "The stop cord is within reach. It runs along the operator side to a switch with a red stop button.",
-          "Loading is at a good height. The belt sits at 762 mm, the height the NIOSH lifting equation treats as ideal. At a 40 cm reach, that equation still allows only about 14 kg even in ideal conditions. So hand-loaded totes should stay under 14 kg, and the 23 kg limit is for machine loading.",
+          "Loading is at a good height. The belt sits at 762 mm, close to the height the NIOSH lifting equation treats as ideal. As a first estimate, a 40 cm reach with every other factor ideal gives a recommended limit of 14.4 kg. The real limit depends on how often people lift, how far, and how they grip the tote. The 23 kg totes, and the full 1,500 per hour, are meant for machine loading.",
           "The loading end is open. The side guide on the operator side starts 950 mm in, so people don’t have to lift totes over it.",
         ],
         figures: [
@@ -278,7 +298,7 @@ export const PROJECTS = [
       {
         heading: "Clash detection",
         paragraphs: [
-          "My first full model had 25 pairs of parts running into each other. Most were around the bearings, where covers, guards, rollers and bolts compete for space. I shared bolts between the covers and guards, trimmed the covers around the roller nuts, and moved the stop switch. SolidWorks then reported zero interferences across all 264 parts.",
+          "My first full model had 25 pairs of parts running into each other. Most were around the bearings, where covers, guards, rollers and bolts compete for space. I shared bolts between the covers and guards, trimmed the covers around the roller nuts, and moved the stop switch. SolidWorks then reported zero interferences across all 273 parts. That shows the parts fit together. Strength and safety are checked separately.",
         ],
         figures: [
           { src: "/projects/tote-conveyor/exploded.png", caption: "Exploded view of the whole conveyor." },
@@ -294,9 +314,9 @@ export const PROJECTS = [
             ["Adjustable stand", "2", "Made", "50 and 60 mm square tube"],
             ["Drive and tail pulleys", "2", "Made", "100 mm diameter"],
             ["Drive shaft", "1", "Made", "1045 steel, 30 mm, stepped to 25 mm"],
-            ["Guards and covers", "6", "Made", "2 mm sheet, painted yellow"],
-            ["Conveyor belt", "1", "Bought", "2 mm thick, 508 mm wide"],
-            ["Gearmotor", "1", "Bought", "0.55 kW, 15:1, hollow shaft"],
+            ["Guards and covers", "7", "Made", "2 mm sheet, painted yellow"],
+            ["Conveyor belt", "1", "Bought", "Forbo RE 8/2 or similar, 2.2 mm thick"],
+            ["Gearmotor", "1", "Bought", "0.55 kW, about 15:1, NORD SK 92172 class"],
             ["Flange bearing", "4", "Bought", "UCFL205, 25 mm bore"],
             ["Return roller", "4", "Bought", "48 mm diameter"],
             ["Photo eye and reflector", "2", "Bought", "Detect totes at each end"],
@@ -305,7 +325,7 @@ export const PROJECTS = [
           ],
         },
         paragraphs: [
-          "The conveyor weighs about 243 kg without totes.",
+          "The conveyor weighs about 245 kg without totes.",
         ],
         figures: [
           { src: "/projects/tote-conveyor/side-rail.png", caption: "Side rail" },
@@ -317,6 +337,111 @@ export const PROJECTS = [
           { src: "/projects/tote-conveyor/upper-stand.png", caption: "Upper stand" },
           { src: "/projects/tote-conveyor/lower-stand.png", caption: "Lower stand" },
           { src: "/projects/tote-conveyor/tail-guard.png", caption: "Tail guard" },
+        ],
+      },
+      {
+        heading: "Belt pull",
+        paragraphs: [
+          "The moving load is five 23 kg totes plus half the 8 kg belt, since only the top half slides on the bed. The other 4 N is the return rollers: 0.033 × 9.81 × (4 kg of belt + 8.8 kg of rollers).",
+          "Expected: 0.33 × 9.81 × (115 + 4) + 4 = 389 N. Design value, with the 1.5 allowance: 1.5 × 0.33 × 9.81 × (115 + 4) + 4 = 582 N.",
+          "The 0.33 and 0.033 come from the Siegling guide, which says they are for used surfaces and are about 1.5 times higher than for new ones.",
+        ],
+      },
+      {
+        heading: "Motor and gearbox",
+        paragraphs: [
+          "Pulley speed is 1,750 ÷ 15 = 117 rpm. With a 102 mm effective diameter, belt speed is 0.623 m/s.",
+        ],
+      },
+      {
+        heading: "Motor and gearbox steps",
+        table: {
+          headers: ["Step", "Working", "Result"],
+          rows: [
+            ["Power at the belt", "582 N × 0.623 m/s", "363 W"],
+            ["Losses", "0.94 gearbox × 0.98 bearings (assumed)", "0.92"],
+            ["Power at the motor", "363 ÷ 0.92", "394 W (263 W expected)"],
+            ["Running torque at the pulley", "582 N × 0.051 m", "29.7 N·m"],
+            ["Added pull at start-up", "143 kg to 0.623 m/s in 1 s", "89 N"],
+            ["Start-up torque at the pulley", "671 N × 0.051 m", "34.2 N·m"],
+            ["Torque available at the gearbox output", "550 W × 0.92 ÷ 12.2 rad/s", "41.5 N·m"],
+            ["Motor rated torque", "550 W ÷ 183.3 rad/s (1,750 rpm)", "3.0 N·m"],
+            ["Start-up torque needed at the motor", "34.2 ÷ (15 × 0.92) + 0.33 for its own rotor", "2.8 N·m"],
+          ],
+        },
+      },
+      {
+        heading: "Motor and gearbox notes",
+        paragraphs: [
+          "The 143 kg being accelerated is 115 kg of totes, the full 8 kg belt, and a 20 kg assumed allowance for the pulleys and rollers. Worked out from their inertia (J ÷ r²), they come to about 15 kg, so the allowance covers them. The motor’s own rotor is counted separately, using an assumed inertia of 0.0018 kg·m². The two efficiencies are typical values, to be checked against the chosen parts.",
+          "The speed drive (VFD) should ramp up over 1 second and allow 150% torque for short periods. That margin covers a loaded belt that is hard to get moving. NORD lists 150% for 60 seconds as typical for its SK 1x0E drives, but it has to be confirmed at low speed for the chosen motor and drive. At the expected pull, start-up needs only 2.1 N·m, so the 3.0 N·m motor manages without the boost. A NORD SK 92172 with a 0.55 kW motor covers this speed. Its gearbox class is rated for about 120 N·m, four times the running torque. Its exact ratio, hollow bore and service factor, and the motor’s torque curve on the speed drive, still need confirming with the supplier.",
+        ],
+      },
+      {
+        heading: "Belt tension and grip",
+        paragraphs: [
+          "I based the belt on Forbo RE 8/2 U0/V5H, which is rated for slider beds. It pulls 7.5 N per mm of width at 1% stretch, and must be stretched at least 0.3% when fitted.",
+          "Fitted tension: 0.3 × 7.5 × 508 = 1,143 N on each side. Running adds half the belt pull to one side and removes it from the other, giving 1,434 N tight and 852 N slack.",
+          "The working limit is a stretch of 1.5%, or 1.5 × 7.5 = 11.25 N/mm. This is the maximum tension the Siegling guide allows for standard polyester belts, including the E 8/2 type. It is not the breaking strength. The supplier should confirm that it also applies to the RE version.",
+          "Grip needed: ln(1,434 ÷ 852) ÷ 3.49 rad = 0.15. Dry rubber gives about 0.30, twice that. For a wet, rubber-covered pulley and a U0 belt underside, the Siegling guide sets a minimum tight-side tension of 2.1 × the belt pull at 180° of wrap: 2.1 × 582 = 1,222 N. This conveyor has 200°, so that is slightly cautious. The belt runs at 1,434 N.",
+          "Take-up travel: 0.3% of the 6.32 m belt ÷ 2 = 9.5 mm, plus 6.3 mm for a 0.2% length tolerance = 16 mm.",
+        ],
+      },
+      {
+        heading: "Drive shaft and bearings",
+        paragraphs: [
+          "The gearmotor hangs 92 mm outside the bearing, and its torque arm pulls down on it as well. Together they put about 715 N on the end of the shaft at start-up. That adds to the 2,286 N total belt load on the pulley.",
+        ],
+      },
+      {
+        heading: "At the 25 mm shoulder, start-up",
+        table: {
+          headers: ["", "Value"],
+          rows: [
+            ["Bending moment", "74.8 N·m"],
+            ["Bending stress", "48.8 MPa"],
+            ["Torsional stress", "11.2 MPa"],
+            ["Combined (von Mises)", "52 MPa"],
+            ["Safety factor on yield, 530 MPa", "10"],
+            ["Fatigue safety factor (Goodman)", "1.8"],
+          ],
+        },
+      },
+      {
+        heading: "Fatigue working",
+        paragraphs: [
+          "Fatigue working, for 1045 cold-drawn steel with a 625 MPa tensile strength. Bending reverses every turn, and torsion is steady.",
+        ],
+      },
+      {
+        heading: "Fatigue steps",
+        table: {
+          headers: ["Step", "Working", "Result"],
+          rows: [
+            ["Endurance limit", "0.5 × 625 × 0.819 surface × 0.879 size × 0.814 for 99% reliability", "183 MPa"],
+            ["Bending share", "1.9 × 48.8 ÷ 183", "0.507"],
+            ["Torsion share", "1.5 × √3 × 11.2 ÷ 625", "0.047"],
+            ["Fatigue safety factor", "1 ÷ (0.507 + 0.047)", "1.8"],
+          ],
+        },
+        paragraphs: [
+          "The 1.9 and 1.5 stress factors are estimates for the 1 mm radius modeled at the shoulder. The most loaded bearing carries 1,308 N against a 14 kN rating, for a basic rating life of about 175,000 hours. Dirt, poor lubrication or misalignment would shorten it.",
+        ],
+      },
+      {
+        heading: "Frame, bed and stands",
+        paragraphs: [
+          "These are preliminary checks. Welds and bolts have not been checked.",
+          "Side rail: 170 × 40 × 3 mm channel, with a second moment of area of 2.78 × 10⁶ mm⁴, simply supported on two stands 2 m apart. Each tote is a 560 mm patch load. The worst case, three totes between the stands, gives 0.12 mm of sag and 5.5 MPa.",
+          "Slider bed: 3 mm sheet, 576 mm wide, held along both sides, with a cross channel every 600 mm. A numerical plate model, with 25 × 18 mm elements and side edges held down but free to rotate, gives 0.7 mm of sag and about 10 MPa under one 23 kg tote. The load is spread over 560 × 360 mm. The most sag is midway between two cross channels. Halving the element size changed the sag by under 1% and the stress by under 3%.",
+          "Stands: each leg carries about 880 N. The 50 mm tube would yield at about 140 kN (564 mm² × 250 MPa), before it reached its Euler buckling load of about 290 kN (600 mm long, fixed at the base and free at the top).",
+          "Tipping: the empty conveyor weighs 245 kg, and its center of gravity is taken as 373 mm from the tipping edge. Pushed at belt height, it would tip at 245 × 9.81 × 373 ÷ 762 = 1,180 N. The feet are also bolted down.",
+        ],
+      },
+      {
+        heading: "Stopping",
+        paragraphs: [
+          "A controlled half-second stop moves the belt about 160 mm. With the power simply cut, an empty belt could coast for several seconds, so the stop cord should trigger a controlled stop and then cut the power. Stopping time has to be measured on the real machine. The emergency stop has to be designed and checked as its own safety function, starting from a risk assessment. That has not been done.",
         ],
       },
     ],
