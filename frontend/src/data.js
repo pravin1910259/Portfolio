@@ -165,7 +165,7 @@ export const PROJECTS = [
   {
     id: "project-card-tote-conveyor",
     slug: "tote-conveyor",
-    title: "Tote conveyor for a fulfillment center",
+    title: "Material Handling Conveyor Design",
     category: "CONVEYOR DESIGN",
     period: "",
     metrics: ["115 kg full load", "123 ft/min belt speed", "0 clashes"],
