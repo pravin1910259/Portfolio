@@ -163,6 +163,85 @@ export const PROJECTS = [
     links: [],
   },
   {
+    id: "project-card-xy-flexure",
+    slug: "compliant-xy-stage",
+    title: "Compliant XY Positioning Stage",
+    category: "FLEXURE DESIGN",
+    period: "",
+    metrics: ["3 stage designs", "1 mm of travel", "Under 4 MPa in PLA"],
+    description:
+      "I designed three small XY positioning stages that move by bending thin blades instead of sliding on bearings, then compared them with finite element analysis (FEA).",
+    image: "/projects/xy-flexure/cover.png",
+    gallery: [],
+    tags: ["SolidWorks", "FEA", "Flexures", "3D Printing", "Wire EDM"],
+    links: [],
+    writeup: [
+      {
+        heading: "Approach",
+        paragraphs: [
+          "Bearings and slides have friction and play, which limits how small a movement they can make. A flexure stage avoids both, because the whole mechanism is one piece of material with thin blades that bend. The trade-off is that the blades have to be flexible in the direction of travel and stiff in every other direction.",
+          "I started from a standard layout and designed two custom ones to reduce the force each actuator has to supply. All three fit on a 256 mm 3D printer.",
+        ],
+        figures: [
+          { src: "/projects/xy-flexure/round.png", caption: "The round stage, driven by three voice-coil actuators." },
+          { src: "/projects/xy-flexure/three-stages.png", caption: "SolidWorks models of the three stages. The flexure plate sits above the base, and the actuators push from the sides." },
+        ],
+      },
+      {
+        heading: "The three designs",
+        items: [
+          { lead: "Standard.", text: "A square platform is held by four sets of blades, with one actuator for X and one for Y. The layout keeps the two directions from affecting each other much. Each actuator has to bend all the blades for its direction, so it needs the most force." },
+          { lead: "Round, three actuators.", text: "Three identical legs sit 120° apart. The actuators share the work, so each one needs about half the force. Driving them together can also turn the platform slightly, which the other two layouts cannot do." },
+          { lead: "Lever-driven.", text: "This keeps the standard layout but adds a flexure lever between each actuator and the platform. The actuator moves about 3 mm for every 1 mm at the platform, and needs about a third of the force." },
+        ],
+        figures: [
+          { src: "/projects/xy-flexure/top-views.png", caption: "Top views. Every moving part is cut from the same plate as the frame." },
+        ],
+      },
+      {
+        heading: "Comparing them with FEA",
+        paragraphs: [
+          "I moved each platform 1 mm and compared the force, stress and vibration of the PLA versions. The blades were modeled as solid plastic and the thicker parts as 40% infill.",
+        ],
+        figures: [
+          { src: "/projects/xy-flexure/stress.png", caption: "Stress at 1 mm of travel, on the same scale. The movement is drawn three times larger than real." },
+        ],
+      },
+      {
+        heading: "At 1 mm of travel, PLA",
+        table: {
+          headers: ["", "Standard", "Round", "Lever"],
+          rows: [
+            ["Largest force per actuator", "2.3 N", "1.1 N", "0.8 N"],
+            ["Peak stress", "2.9 MPa", "3.5 MPa", "3.6 MPa"],
+            ["First vibration mode", "48 Hz", "41 Hz", "26 Hz"],
+            ["Actuator movement", "1 mm", "about 1 mm", "about 3 mm"],
+          ],
+        },
+        paragraphs: [
+          "Lower force comes at a price. The custom designs vibrate at lower frequencies, so they would have to move more slowly to stay accurate. The lever design needs the least force but is the slowest. The round design is the best balance of the two.",
+          "PLA slowly sags under constant load, so I kept the peak stress under 4 MPa. That is less than a tenth of its strength.",
+          "The lever stage was analyzed with a simpler beam model than the other two. The frequencies do not include the weight of the actuator coils, which would lower them.",
+        ],
+      },
+      {
+        heading: "Aluminum version",
+        paragraphs: [
+          "The final version of the standard stage is designed for wire EDM, which can cut thin blades cleanly in metal. It uses a 9.5 mm (3/8 in) plate with 0.4 mm blades. At 1 mm of travel, FEA gives about 8 N of force and 41 MPa of stress, less than a tenth of the yield strength of 7075 aluminum.",
+        ],
+        figures: [
+          { src: "/projects/xy-flexure/aluminum.png", caption: "The aluminum stage." },
+        ],
+      },
+      {
+        heading: "Next steps",
+        paragraphs: [
+          "The PLA prototypes are ready to print. I will load-test the standard plate first and compare its stiffness with the FEA. The measured force will decide which actuator to use, and then the aluminum plate can be cut.",
+        ],
+      },
+    ],
+  },
+  {
     id: "project-card-tote-conveyor",
     slug: "tote-conveyor",
     title: "Material Handling Conveyor Design",
@@ -441,85 +520,6 @@ export const PROJECTS = [
         heading: "Stopping",
         paragraphs: [
           "A controlled half-second stop moves the belt about 160 mm. With the power simply cut, an empty belt could coast for several seconds, so the stop cord should trigger a controlled stop and then cut the power. Stopping time has to be measured on the real machine. The emergency stop has to be designed and checked as its own safety function, starting from a risk assessment. That has not been done.",
-        ],
-      },
-    ],
-  },
-  {
-    id: "project-card-xy-flexure",
-    slug: "compliant-xy-stage",
-    title: "Compliant XY Positioning Stage",
-    category: "FLEXURE DESIGN",
-    period: "",
-    metrics: ["3 stage designs", "1 mm of travel", "Under 4 MPa in PLA"],
-    description:
-      "I designed three small XY positioning stages that move by bending thin blades instead of sliding on bearings, then compared them with finite element analysis (FEA).",
-    image: "/projects/xy-flexure/cover.png",
-    gallery: [],
-    tags: ["SolidWorks", "FEA", "Flexures", "3D Printing", "Wire EDM"],
-    links: [],
-    writeup: [
-      {
-        heading: "Approach",
-        paragraphs: [
-          "Bearings and slides have friction and play, which limits how small a movement they can make. A flexure stage avoids both, because the whole mechanism is one piece of material with thin blades that bend. The trade-off is that the blades have to be flexible in the direction of travel and stiff in every other direction.",
-          "I started from a standard layout and designed two custom ones to reduce the force each actuator has to supply. All three fit on a 256 mm 3D printer.",
-        ],
-        figures: [
-          { src: "/projects/xy-flexure/round.png", caption: "The round stage, driven by three voice-coil actuators." },
-          { src: "/projects/xy-flexure/three-stages.png", caption: "SolidWorks models of the three stages. The flexure plate sits above the base, and the actuators push from the sides." },
-        ],
-      },
-      {
-        heading: "The three designs",
-        items: [
-          { lead: "Standard.", text: "A square platform is held by four sets of blades, with one actuator for X and one for Y. The layout keeps the two directions from affecting each other much. Each actuator has to bend all the blades for its direction, so it needs the most force." },
-          { lead: "Round, three actuators.", text: "Three identical legs sit 120° apart. The actuators share the work, so each one needs about half the force. Driving them together can also turn the platform slightly, which the other two layouts cannot do." },
-          { lead: "Lever-driven.", text: "This keeps the standard layout but adds a flexure lever between each actuator and the platform. The actuator moves about 3 mm for every 1 mm at the platform, and needs about a third of the force." },
-        ],
-        figures: [
-          { src: "/projects/xy-flexure/top-views.png", caption: "Top views. Every moving part is cut from the same plate as the frame." },
-        ],
-      },
-      {
-        heading: "Comparing them with FEA",
-        paragraphs: [
-          "I moved each platform 1 mm and compared the force, stress and vibration of the PLA versions. The blades were modeled as solid plastic and the thicker parts as 40% infill.",
-        ],
-        figures: [
-          { src: "/projects/xy-flexure/stress.png", caption: "Stress at 1 mm of travel, on the same scale. The movement is drawn three times larger than real." },
-        ],
-      },
-      {
-        heading: "At 1 mm of travel, PLA",
-        table: {
-          headers: ["", "Standard", "Round", "Lever"],
-          rows: [
-            ["Largest force per actuator", "2.3 N", "1.1 N", "0.8 N"],
-            ["Peak stress", "2.9 MPa", "3.5 MPa", "3.6 MPa"],
-            ["First vibration mode", "48 Hz", "41 Hz", "26 Hz"],
-            ["Actuator movement", "1 mm", "about 1 mm", "about 3 mm"],
-          ],
-        },
-        paragraphs: [
-          "Lower force comes at a price. The custom designs vibrate at lower frequencies, so they would have to move more slowly to stay accurate. The lever design needs the least force but is the slowest. The round design is the best balance of the two.",
-          "PLA slowly sags under constant load, so I kept the peak stress under 4 MPa. That is less than a tenth of its strength.",
-          "The lever stage was analyzed with a simpler beam model than the other two. The frequencies do not include the weight of the actuator coils, which would lower them.",
-        ],
-      },
-      {
-        heading: "Aluminum version",
-        paragraphs: [
-          "The final version of the standard stage is designed for wire EDM, which can cut thin blades cleanly in metal. It uses a 9.5 mm (3/8 in) plate with 0.4 mm blades. At 1 mm of travel, FEA gives about 8 N of force and 41 MPa of stress, less than a tenth of the yield strength of 7075 aluminum.",
-        ],
-        figures: [
-          { src: "/projects/xy-flexure/aluminum.png", caption: "The aluminum stage." },
-        ],
-      },
-      {
-        heading: "Next steps",
-        paragraphs: [
-          "The PLA prototypes are ready to print. I will load-test the standard plate first and compare its stiffness with the FEA. The measured force will decide which actuator to use, and then the aluminum plate can be cut.",
         ],
       },
     ],
